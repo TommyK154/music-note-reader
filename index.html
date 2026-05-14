@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1f2937" />
+  <title>Music Note Reader</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <h1>Music Note Reader</h1>
+      <div class="scoreboard">
+        <div class="score-block">
+          <span class="score-label">Score</span>
+          <span class="score-value"><span id="score-correct">0</span> / <span id="score-total">0</span></span>
+        </div>
+        <div class="score-block">
+          <span class="score-label">Streak</span>
+          <span class="score-value"><span id="streak">0</span></span>
+        </div>
+        <div class="score-block">
+          <span class="score-label">Best</span>
+          <span class="score-value"><span id="best-streak">0</span></span>
+        </div>
+        <button id="reset-btn" class="reset-btn" title="Reset score">Reset</button>
+      </div>
+    </header>
+
+    <section class="clefs" aria-label="Clef selection">
+      <button class="clef-chip active" data-clef="treble" aria-pressed="true">Treble</button>
+      <button class="clef-chip active" data-clef="alto" aria-pressed="true">Alto</button>
+      <button class="clef-chip active" data-clef="bass" aria-pressed="true">Bass</button>
+    </section>
+
+    <section class="notation-wrap">
+      <div id="notation" class="notation" aria-label="Music notation"></div>
+      <div id="current-clef" class="current-clef" aria-live="polite"></div>
+    </section>
+
+    <p id="feedback" class="feedback" aria-live="polite">&nbsp;</p>
+
+    <section id="answers" class="answers" aria-label="Note answers">
+      <button data-letter="C">C</button>
+      <button data-letter="D">D</button>
+      <button data-letter="E">E</button>
+      <button data-letter="F">F</button>
+      <button data-letter="G">G</button>
+      <button data-letter="A">A</button>
+      <button data-letter="B">B</button>
+    </section>
+
+    <button id="next-btn" class="next-btn">Next note</button>
+
+    <footer class="footer">
+      Tap a letter to answer. Tap a clef chip to toggle.
+      On a keyboard, press the note letter, or <kbd>Space</kbd> for next.
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.3/build/cjs/vexflow.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
